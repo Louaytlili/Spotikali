@@ -10,5 +10,5 @@ export const routes: Routes = [
   { path: 'login', redirectTo: '/auth', pathMatch: 'full' },
   { path: 'signup', redirectTo: '/auth', pathMatch: 'full' },
   { path: 'dashboard', component: DashboardComponent },
-  { path: '**', redirectTo: '/main' } // Wildcard route for 404s
+  { path: '**', redirectTo: '/main' }, // Wildcard route for 404s
 ];

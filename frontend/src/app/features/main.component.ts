@@ -1,9 +1,14 @@
-import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
+import { PlayerComponent } from '../components/player/player.component';
+import { NowPlayingComponent } from '../components/now-playing/now-playing.component';
+import { PlaylistsComponent } from '../components/playlists/playlists.component';
+import { FavoritesComponent } from '../components/favorites/favorites.component';
 
 @Component({
   selector: 'app-main',
-  imports: [CommonModule],
+  standalone: true,
+  imports: [CommonModule, PlayerComponent, NowPlayingComponent, PlaylistsComponent, FavoritesComponent],
   template: `
     <div class="parent">
       <div class="div1 glowing-border">
@@ -14,11 +19,15 @@ import { isPlatformBrowser, CommonModule } from '@angular/common';
               <span class="greeting-text">Hello, TESTUSER</span>
             </div>
             <div class="action-buttons">
-              <button class="icon-btn"><img src="/settings.png" alt="Settings" class="nav-img" /></button>
+              <button class="icon-btn">
+                <img src="/settings.png" alt="Settings" class="nav-img" />
+              </button>
             </div>
           </div>
           <div class="plan-info">
-            <span class="plan-label">Current plan: <span class="plan-badge">Free</span></span>
+            <span class="plan-label"
+              >Current plan: <span class="plan-badge">Free</span></span
+            >
             <span class="credits-info">Remaining credits: 50</span>
           </div>
         </div>
@@ -26,22 +35,36 @@ import { isPlatformBrowser, CommonModule } from '@angular/common';
       <div class="div3 glowing-border">
         <div class="glowing-border-content sidebar-container">
           <div class="sidebar-navbar">
-            <div class="nav-section library-section" 
-                 [class.active]="activeSection === 'library'"
-                 [class.expanded]="activeSection === 'library'"
-                 (click)="setActiveSection('library')">
+            <button
+              class="nav-section library-section"
+              [class.active]="activeSection === 'library'"
+              [class.expanded]="activeSection === 'library'"
+              (click)="setActiveSection('library')"
+              (keydown.enter)="setActiveSection('library')"
+              (keydown.space)="setActiveSection('library')"
+            >
               <img src="/library.png" alt="Library" class="nav-section-icon" />
-              <span class="nav-section-text" 
-                    [class.visible]="activeSection === 'library'">Library</span>
-            </div>
-            <div class="nav-section search-section" 
-                 [class.active]="activeSection === 'search'"
-                 [class.expanded]="activeSection === 'search'"
-                 (click)="setActiveSection('search')">
+              <span
+                class="nav-section-text"
+                [class.visible]="activeSection === 'library'"
+                >Library</span
+              >
+            </button>
+            <button
+              class="nav-section search-section"
+              [class.active]="activeSection === 'search'"
+              [class.expanded]="activeSection === 'search'"
+              (click)="setActiveSection('search')"
+              (keydown.enter)="setActiveSection('search')"
+              (keydown.space)="setActiveSection('search')"
+            >
               <img src="/search.png" alt="Search" class="nav-section-icon" />
-              <span class="nav-section-text" 
-                    [class.visible]="activeSection === 'search'">Search</span>
-            </div>
+              <span
+                class="nav-section-text"
+                [class.visible]="activeSection === 'search'"
+                >Search</span
+              >
+            </button>
           </div>
           <div class="sidebar-content">
             <div *ngIf="activeSection === 'library'" class="content-section">
@@ -55,31 +78,51 @@ import { isPlatformBrowser, CommonModule } from '@angular/common';
           </div>
         </div>
       </div>
+
+      <!-- NOW PLAYING / MAIN CONTENT (modular) -->
       <div class="div4 glowing-border">
-        <div class="glowing-border-content">4</div>
+        <div class="glowing-border-content">
+          <app-now-playing></app-now-playing>
+        </div>
       </div>
+
+      <!-- PLAYLISTS / QUEUE (modular) -->
       <div class="div5 glowing-border">
-        <div class="glowing-border-content">5</div>
+        <div class="glowing-border-content">
+          <app-playlists></app-playlists>
+        </div>
       </div>
+
+      <!-- RECOMMENDATIONS / FAVORITES -->
       <div class="div6 glowing-border">
-        <div class="glowing-border-content">6</div>
+        <div class="glowing-border-content">
+          <app-favorites></app-favorites>
+        </div>
       </div>
+
+      <!-- MINI PLAYER / CONTEXT -->
       <div class="div7 glowing-border">
-        <div class="glowing-border-content">7</div>
+        <div class="glowing-border-content mini-player">
+          <app-player></app-player>
+        </div>
       </div>
     </div>
-  `
+  `,
 })
 export class MainComponent implements OnInit {
   activeSection: 'library' | 'search' = 'library';
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
+  private platformId = inject(PLATFORM_ID);
 
   ngOnInit() {
-    // Only preload images in the browser, not during SSR
     if (isPlatformBrowser(this.platformId)) {
-      const images = ['/settings.png', '/profile.png', '/library.png', '/search.png'];
-      images.forEach(src => {
+      const images = [
+        '/settings.png',
+        '/profile.png',
+        '/library.png',
+        '/search.png',
+      ];
+      images.forEach((src) => {
         const img = new Image();
         img.src = src;
       });
@@ -89,4 +132,10 @@ export class MainComponent implements OnInit {
   setActiveSection(section: 'library' | 'search') {
     this.activeSection = section;
   }
-} 
+
+  onPlay() { console.log('play'); }
+  onPause() { console.log('pause'); }
+  onNext() { console.log('next'); }
+  onPrev() { console.log('prev'); }
+  onShuffle(on: boolean) { console.log('shuffle', on); }
+}

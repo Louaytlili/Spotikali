@@ -1,11 +1,11 @@
-import { Directive, ElementRef, HostListener } from '@angular/core';
+import { Directive, ElementRef, HostListener, inject } from '@angular/core';
 
 @Directive({
   selector: '[appGlowingBorder]',
   standalone: true,
 })
 export class GlowingBorderDirective {
-  constructor(private el: ElementRef<HTMLDivElement>) {}
+  private el = inject(ElementRef) as ElementRef<HTMLDivElement>;
 
   @HostListener('mousemove', ['$event'])
   onMouseMove(event: MouseEvent) {
@@ -15,4 +15,4 @@ export class GlowingBorderDirective {
     this.el.nativeElement.style.setProperty('--mouse-x', `${x}px`);
     this.el.nativeElement.style.setProperty('--mouse-y', `${y}px`);
   }
-} 
+}

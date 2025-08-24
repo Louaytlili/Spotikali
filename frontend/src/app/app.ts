@@ -1,13 +1,22 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, OnInit, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { MainComponent } from './features/main.component';
+import { ThemeService } from './core/services/theme.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, MainComponent],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css'],
 })
-export class App {
+export class App implements OnInit {
   protected readonly title = signal('frontend');
+  private theme = inject(ThemeService);
+
+  ngOnInit() {
+    this.theme.init();
+  }
+
+  toggleTheme() {
+    this.theme.toggle();
+  }
 }

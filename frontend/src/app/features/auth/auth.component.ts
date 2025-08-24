@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -12,26 +12,28 @@ import { AuthService } from '../../services/auth.service';
     <div class="auth-page">
       <div class="auth-container glowing-border">
         <div class="glowing-border-content auth-form">
-          <h2 class="auth-title">{{ isLoginMode ? 'Welcome Back' : 'Create Account' }}</h2>
-          
+          <h2 class="auth-title">
+            {{ isLoginMode ? 'Welcome Back' : 'Create Account' }}
+          </h2>
+
           <!-- Name fields for signup only -->
           <div *ngIf="!isLoginMode" class="name-row">
             <div class="form-group half-width">
               <label for="firstName">First Name:</label>
-              <input 
-                type="text" 
-                id="firstName" 
-                [(ngModel)]="firstName" 
+              <input
+                type="text"
+                id="firstName"
+                [(ngModel)]="firstName"
                 class="form-input compact"
                 placeholder="First name"
               />
             </div>
             <div class="form-group half-width">
               <label for="lastName">Last Name:</label>
-              <input 
-                type="text" 
-                id="lastName" 
-                [(ngModel)]="lastName" 
+              <input
+                type="text"
+                id="lastName"
+                [(ngModel)]="lastName"
                 class="form-input compact"
                 placeholder="Last name"
               />
@@ -41,10 +43,10 @@ import { AuthService } from '../../services/auth.service';
           <!-- Email field -->
           <div class="form-group">
             <label for="email">Email:</label>
-            <input 
-              type="email" 
-              id="email" 
-              [(ngModel)]="email" 
+            <input
+              type="email"
+              id="email"
+              [(ngModel)]="email"
               class="form-input compact"
               placeholder="Enter your email"
             />
@@ -53,19 +55,21 @@ import { AuthService } from '../../services/auth.service';
           <!-- Password field -->
           <div class="form-group">
             <label for="password">Password:</label>
-            <input 
-              type="password" 
-              id="password" 
-              [(ngModel)]="password" 
+            <input
+              type="password"
+              id="password"
+              [(ngModel)]="password"
               (input)="checkPasswordStrength()"
               class="form-input compact"
-              placeholder="{{ isLoginMode ? 'Enter your password' : 'Create a password' }}"
+              placeholder="{{
+                isLoginMode ? 'Enter your password' : 'Create a password'
+              }}"
             />
             <!-- Password strength indicator for signup only -->
             <div *ngIf="!isLoginMode" class="password-strength">
               <div class="strength-bar">
-                <div 
-                  class="strength-fill" 
+                <div
+                  class="strength-fill"
                   [style.width.%]="passwordStrength.percentage"
                   [ngClass]="passwordStrength.class"
                 ></div>
@@ -79,14 +83,17 @@ import { AuthService } from '../../services/auth.service';
           <!-- Confirm password field for signup only -->
           <div *ngIf="!isLoginMode" class="form-group">
             <label for="confirmPassword">Repeat Password:</label>
-            <input 
-              type="password" 
-              id="confirmPassword" 
-              [(ngModel)]="confirmPassword" 
+            <input
+              type="password"
+              id="confirmPassword"
+              [(ngModel)]="confirmPassword"
               class="form-input compact"
               placeholder="Repeat your password"
             />
-            <div *ngIf="confirmPassword && password !== confirmPassword" class="password-mismatch">
+            <div
+              *ngIf="confirmPassword && password !== confirmPassword"
+              class="password-mismatch"
+            >
               Passwords don't match
             </div>
           </div>
@@ -102,13 +109,19 @@ import { AuthService } from '../../services/auth.service';
           </div>
 
           <!-- Submit button -->
-          <button 
-            class="auth-button" 
+          <button
+            class="auth-button"
             [disabled]="!isFormValid() || isLoading"
             (click)="onSubmit()"
           >
             <span *ngIf="isLoading" class="loading-spinner"></span>
-            {{ isLoading ? 'Please wait...' : (isLoginMode ? 'Sign In' : 'Create Account') }}
+            {{
+              isLoading
+                ? 'Please wait...'
+                : isLoginMode
+                  ? 'Sign In'
+                  : 'Create Account'
+            }}
           </button>
 
           <!-- Google button for login only -->
@@ -119,39 +132,39 @@ import { AuthService } from '../../services/auth.service';
 
           <!-- Mode toggle links at bottom -->
           <p *ngIf="isLoginMode" class="auth-link">
-            Don't have an account? <a href="#" (click)="toggleMode($event)">Sign up</a>
+            Don't have an account?
+            <a href="#" (click)="toggleMode($event)">Sign up</a>
           </p>
           <p *ngIf="!isLoginMode" class="auth-link">
-            Already have an account? <a href="#" (click)="toggleMode($event)">Sign in</a>
+            Already have an account?
+            <a href="#" (click)="toggleMode($event)">Sign in</a>
           </p>
         </div>
       </div>
     </div>
-  `
+  `,
 })
 export class AuthComponent {
-  isLoginMode: boolean = true;
-  isLoading: boolean = false;
-  errorMessage: string = '';
-  successMessage: string = '';
-  
+  isLoginMode = true;
+  isLoading = false;
+  errorMessage = '';
+  successMessage = '';
+
   // Form fields
-  firstName: string = '';
-  lastName: string = '';
-  email: string = '';
-  password: string = '';
-  confirmPassword: string = '';
-  
+  firstName = '';
+  lastName = '';
+  email = '';
+  password = '';
+  confirmPassword = '';
+
   passwordStrength = {
     percentage: 0,
     text: 'Enter a password',
-    class: 'weak'
+    class: 'weak',
   };
 
-  constructor(
-    private authService: AuthService,
-    private router: Router
-  ) {}
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
   toggleMode(event: Event) {
     event.preventDefault();
@@ -167,7 +180,11 @@ export class AuthComponent {
     this.confirmPassword = '';
     this.errorMessage = '';
     this.successMessage = '';
-    this.passwordStrength = { percentage: 0, text: 'Enter a password', class: 'weak' };
+    this.passwordStrength = {
+      percentage: 0,
+      text: 'Enter a password',
+      class: 'weak',
+    };
   }
 
   onSubmit() {
@@ -187,7 +204,7 @@ export class AuthComponent {
   private login() {
     const loginData = {
       email: this.email,
-      password: this.password
+      password: this.password,
     };
 
     this.authService.login(loginData).subscribe({
@@ -202,8 +219,9 @@ export class AuthComponent {
       },
       error: (error) => {
         this.isLoading = false;
-        this.errorMessage = error.error?.message || 'Login failed. Please try again.';
-      }
+        this.errorMessage =
+          error.error?.message || 'Login failed. Please try again.';
+      },
     });
   }
 
@@ -212,7 +230,7 @@ export class AuthComponent {
       firstname: this.firstName,
       lastname: this.lastName,
       email: this.email,
-      password: this.password
+      password: this.password,
     };
 
     this.authService.signup(signupData).subscribe({
@@ -227,14 +245,19 @@ export class AuthComponent {
       },
       error: (error) => {
         this.isLoading = false;
-        this.errorMessage = error.error?.message || 'Signup failed. Please try again.';
-      }
+        this.errorMessage =
+          error.error?.message || 'Signup failed. Please try again.';
+      },
     });
   }
 
   checkPasswordStrength() {
     if (!this.password || this.isLoginMode) {
-      this.passwordStrength = { percentage: 0, text: 'Enter a password', class: 'weak' };
+      this.passwordStrength = {
+        percentage: 0,
+        text: 'Enter a password',
+        class: 'weak',
+      };
       return;
     }
 
@@ -254,13 +277,29 @@ export class AuthComponent {
 
     // Determine strength
     if (score <= 25) {
-      this.passwordStrength = { percentage: score, text: 'Weak', class: 'weak' };
+      this.passwordStrength = {
+        percentage: score,
+        text: 'Weak',
+        class: 'weak',
+      };
     } else if (score <= 50) {
-      this.passwordStrength = { percentage: score, text: 'Fair', class: 'fair' };
+      this.passwordStrength = {
+        percentage: score,
+        text: 'Fair',
+        class: 'fair',
+      };
     } else if (score <= 75) {
-      this.passwordStrength = { percentage: score, text: 'Good', class: 'good' };
+      this.passwordStrength = {
+        percentage: score,
+        text: 'Good',
+        class: 'good',
+      };
     } else {
-      this.passwordStrength = { percentage: score, text: 'Strong', class: 'strong' };
+      this.passwordStrength = {
+        percentage: score,
+        text: 'Strong',
+        class: 'strong',
+      };
     }
   }
 
@@ -268,11 +307,13 @@ export class AuthComponent {
     if (this.isLoginMode) {
       return this.email.includes('@') && this.password.length > 0;
     } else {
-      return this.firstName.length > 0 && 
-             this.lastName.length > 0 && 
-             this.email.includes('@') && 
-             this.password.length >= 8 && 
-             this.password === this.confirmPassword;
+      return (
+        this.firstName.length > 0 &&
+        this.lastName.length > 0 &&
+        this.email.includes('@') &&
+        this.password.length >= 8 &&
+        this.password === this.confirmPassword
+      );
     }
   }
 }
