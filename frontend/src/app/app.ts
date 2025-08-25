@@ -1,10 +1,11 @@
 import { Component, signal, OnInit, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ThemeService } from './core/services/theme.service';
+import { PlayerComponent, SidebarComponent, PlaylistGridComponent, SuggestionsComponent, SearchBarComponent, ProfileComponent } from './components';
+import { ThemeService } from './core';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, PlayerComponent, SidebarComponent, PlaylistGridComponent, SuggestionsComponent, SearchBarComponent],
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
 })

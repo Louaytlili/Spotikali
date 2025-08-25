@@ -1,8 +1,6 @@
 import { Component, inject, ViewChild, ElementRef, OnDestroy, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PlayerService } from '../../core/services/player.service';
-import { FavoritesService } from '../../core/services/favorites.service';
-import { ToastService } from '../../core/services/toast.service';
+import { PlayerService, FavoritesService, ToastService } from '../../core';
 import { QueueComponent } from '../queue/queue.component';
 
 @Component({
@@ -12,21 +10,17 @@ import { QueueComponent } from '../queue/queue.component';
   template: `
     <div class="player-root" role="region" aria-label="Audio player" [class.playing]="service.isPlaying()">
       <div class="player-card">
-        <div class="player-left">
+          <div class="player-left">
           <div class="art-wrap">
-            <img class="player-art" [src]="service.currentArt()" alt="album art" />
+            <img class="player-art" [src]="service.currentArt() || '/assets/library.png'" alt="album art" />
             <div class="art-gradient"></div>
           </div>
           <div class="player-meta">
-            <div class="player-title">{{ service.currentTitle() }}</div>
-            <div class="player-artist">{{ service.currentArtist() }}</div>
+            <div class="player-title">Dreams of the Neon Future</div>
+            <div class="player-artist">CyberWave</div>
             <div class="meta-actions">
-              <button class="icon-btn heart" [class.active]="isFavorited()" (click)="toggleFavorite()" aria-label="Toggle favorite">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                  <path *ngIf="isFavorited()" d="M12 21s-7-4.35-9-7.02C1.2 11.4 2 7.5 5 5c1.5-1 3.5-1 5-0.1C12.5 3 14.5 4 16 5c3 2.5 3.8 6.4 2 8.98C19 16.65 12 21 12 21z"/>
-                  <path *ngIf="!isFavorited()" d="M16.5 3c-1.7 0-3.4 1-4.5 2.2C10.9 4 9.2 3 7.5 3 4 3 1.5 5.8 1.5 9.2 1.5 13 5 15.9 11.1 20.5l0.9 0.6 0.9-0.6C19 15.9 22.5 13 22.5 9.2 22.5 5.8 20 3 16.5 3z"/>
-                </svg>
-              </button>
+              <button class="icon-btn heart" [class.active]="isFavorited()" (click)="toggleFavorite()" aria-label="Toggle favorite">❤</button>
+              <div class="mini-eq" [class.playing]="service.isPlaying()" aria-hidden="true"><span></span><span></span><span></span></div>
             </div>
           </div>
         </div>
@@ -58,9 +52,9 @@ import { QueueComponent } from '../queue/queue.component';
 
           <div class="right-controls">
             <button class="icon-btn" title="Queue" aria-label="Queue" (click)="toggleQueue()">☰</button>
-            <div class="visualizer" aria-hidden="true">
-              <span class="bar" *ngFor="let i of [0,1,2,3,4]"></span>
-            </div>
+              <div class="visualizer" aria-hidden="true">
+                <span class="bar" *ngFor="let i of [0,1,2,3,4]"></span>
+              </div>
           </div>
         </div>
 
@@ -105,17 +99,28 @@ import { QueueComponent } from '../queue/queue.component';
       .center-seek { display:flex; align-items:center; gap:8px; min-width:360px; }
       .time-left, .time-right { color:#a8a8a8; font-size:0.8rem; width:48px; text-align:center; }
       .seek-track { position:relative; height:10px; flex:1; background: rgba(255,255,255,0.06); border-radius:999px; cursor:pointer; overflow:visible; }
-      .seek-fill { position:absolute; left:0; top:0; bottom:0; background: linear-gradient(90deg, #1db954, rgba(29,185,84,0.85)); border-radius:999px; width:0%; transition: width 140ms linear; }
+  .seek-fill { position:absolute; left:0; top:0; bottom:0; border-radius:999px; width:0%; transition: width 220ms linear; background: linear-gradient(90deg, rgba(29,185,84,0.95), rgba(0,255,178,0.9)); box-shadow: 0 6px 20px rgba(29,185,84,0.12), 0 0 40px rgba(29,185,84,0.06); }
+  /* subtle shimmer overlay */
+  .seek-track::after { content:''; position:absolute; inset:0; pointer-events:none; background: linear-gradient(90deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.02) 100%); mix-blend-mode: overlay; opacity:0.6; transform:translateX(-30%); transition: transform 3200ms linear; }
+  .player-root.playing .seek-track::after { transform: translateX(100%); }
       .seek-thumb { position:absolute; top:50%; transform: translate(-50%,-50%); width:14px; height:14px; background: #fff; border-radius:50%; box-shadow: 0 6px 18px rgba(0,0,0,0.45); transition: left 140ms linear; touch-action:none; }
 
-      .visualizer { display:flex; gap:4px; align-items:center; margin-left:6px; }
-      .visualizer .bar { display:block; width:4px; height:8px; background: rgba(255,255,255,0.18); border-radius:2px; transform-origin:bottom; transition:height 160ms linear; }
-      .player-root.playing .visualizer .bar { animation: vis 800ms infinite ease-in-out; }
+  .visualizer { display:flex; gap:4px; align-items:center; margin-left:6px; }
+  .visualizer .bar { display:block; width:4px; height:8px; background: linear-gradient(180deg, var(--accent), #00FFB2); border-radius:2px; transform-origin:bottom; transition:height 160ms linear; animation-play-state:paused; }
+  .player-root.playing .visualizer .bar { animation: vis 800ms infinite ease-in-out; animation-play-state:running; }
       .player-root.playing .visualizer .bar:nth-child(2) { animation-delay: 120ms; }
       .player-root.playing .visualizer .bar:nth-child(3) { animation-delay: 240ms; }
       .player-root.playing .visualizer .bar:nth-child(4) { animation-delay: 360ms; }
       .player-root.playing .visualizer .bar:nth-child(5) { animation-delay: 480ms; }
       @keyframes vis { 0% { height:6px } 50% { height:20px } 100% { height:6px } }
+
+  /* mini eq */
+  .mini-eq { display:inline-flex; gap:6px; align-items:end; margin-left:8px; }
+  .mini-eq span { width:4px; height:8px; background: linear-gradient(180deg, var(--neon-1), #00FFB2); display:block; border-radius:2px; animation: eq 900ms infinite; animation-play-state:paused; opacity:0.95; }
+  .mini-eq.playing span { animation-play-state:running; }
+  .mini-eq span:nth-child(2) { animation-delay:120ms; }
+  .mini-eq span:nth-child(3) { animation-delay:240ms; }
+  @keyframes eq { 0% { height:6px } 50% { height:20px } 100% { height:6px } }
 
       .player-right { margin-left:auto; min-width:180px; display:flex; align-items:center; justify-content:flex-end; gap:12px; }
       .volume-range { width:140px; accent-color: #1db954; }
@@ -133,20 +138,27 @@ import { QueueComponent } from '../queue/queue.component';
         .player-controls { justify-content:space-between; }
         .player-right { width:100%; justify-content:flex-end; }
       }
+      /* make seek thumb larger on touch devices */
+      @media (pointer:coarse) {
+        .seek-thumb { width:18px; height:18px; }
+      }
     `,
   ],
 })
 export class PlayerComponent implements OnDestroy {
-  readonly service = inject(PlayerService);
-  readonly fav = inject(FavoritesService);
-  readonly toast = inject(ToastService);
+  public readonly service = inject(PlayerService);
+  public readonly fav = inject(FavoritesService);
+  public readonly toast = inject(ToastService);
 
   @ViewChild('seekTrack', { static: true }) seekTrack!: ElementRef<HTMLElement>;
 
   private dragging = false;
+  // bound handlers so add/remove listener use the same references
   private _moveHandler = (e: Event) => this.onMove(e as any);
-  private _upHandler = () => this.stopDrag();
-  private _listeners: Array<{ type: string; fn: EventListenerOrEventListenerObject }> = [];
+  private _upHandler = (e?: Event) => this.stopDrag();
+  // store optional options used when adding listeners so removal matches the original call
+  private _listeners: Array<{ type: string; fn: EventListenerOrEventListenerObject; options?: boolean | AddEventListenerOptions }> = [];
+  private _touchOptions: AddEventListenerOptions = { passive: false };
 
   queueOpen = false;
 
@@ -190,17 +202,19 @@ export class PlayerComponent implements OnDestroy {
   }
 
   startDrag(e: MouseEvent | TouchEvent) {
-    e.preventDefault();
+    if ((e as Event).preventDefault) (e as Event).preventDefault();
     this.dragging = true;
-    // attach document listeners
-    document.addEventListener('mousemove', this._moveHandler);
-    document.addEventListener('mouseup', this._upHandler);
-    document.addEventListener('touchmove', this._moveHandler, { passive: false } as any);
-    document.addEventListener('touchend', this._upHandler);
-    this._listeners.push({ type: 'mousemove', fn: this._moveHandler });
-    this._listeners.push({ type: 'mouseup', fn: this._upHandler });
-    this._listeners.push({ type: 'touchmove', fn: this._moveHandler });
-    this._listeners.push({ type: 'touchend', fn: this._upHandler });
+    // attach document listeners (guard document for SSR)
+    if (typeof document !== 'undefined') {
+      document.addEventListener('mousemove', this._moveHandler);
+      document.addEventListener('mouseup', this._upHandler);
+      document.addEventListener('touchmove', this._moveHandler, this._touchOptions);
+      document.addEventListener('touchend', this._upHandler);
+      this._listeners.push({ type: 'mousemove', fn: this._moveHandler });
+      this._listeners.push({ type: 'mouseup', fn: this._upHandler });
+      this._listeners.push({ type: 'touchmove', fn: this._moveHandler, options: this._touchOptions });
+      this._listeners.push({ type: 'touchend', fn: this._upHandler });
+    }
 
     // perform an immediate move to position thumb under initial pointer
     this.onMove(e as any);
@@ -216,6 +230,8 @@ export class PlayerComponent implements OnDestroy {
     } else {
       clientX = (e as MouseEvent).clientX;
     }
+    // ensure seekTrack is available (should only run in browser during user interaction)
+    if (!this.seekTrack || !this.seekTrack.nativeElement) return;
     const rect = this.seekTrack.nativeElement.getBoundingClientRect();
     const x = clientX - rect.left;
     const pct = Math.max(0, Math.min(100, (x / rect.width) * 100));
@@ -227,9 +243,15 @@ export class PlayerComponent implements OnDestroy {
   stopDrag() {
     if (!this.dragging) return;
     this.dragging = false;
-    // remove listeners
-    for (const l of this._listeners) {
-      document.removeEventListener(l.type, l.fn as EventListenerOrEventListenerObject);
+    // remove listeners (guard document for SSR and pass options when provided)
+    if (typeof document !== 'undefined') {
+      for (const l of this._listeners) {
+        if (l.options) {
+          (document as any).removeEventListener(l.type, l.fn as EventListenerOrEventListenerObject, l.options);
+        } else {
+          document.removeEventListener(l.type, l.fn as EventListenerOrEventListenerObject);
+        }
+      }
     }
     this._listeners = [];
   }

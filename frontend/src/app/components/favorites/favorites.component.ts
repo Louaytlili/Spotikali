@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FavoritesService } from '../../core/services/favorites.service';
+import { FavoritesService } from '../../core';
 
 @Component({
   selector: 'app-favorites',

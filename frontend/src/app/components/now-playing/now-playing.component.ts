@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PlayerService } from '../../core/services/player.service';
+import { PlayerService } from '../../core';
 
 @Component({
   selector: 'app-now-playing',

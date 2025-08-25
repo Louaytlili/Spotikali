@@ -57,3 +57,16 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Project notes & troubleshooting
+
+- This repository uses a fallback CSS theme in `src/styles.css` to avoid Tailwind/PostCSS runtime issues encountered earlier; if you want to re-enable Tailwind, install `@tailwindcss/postcss` and ensure `postcss.config.cjs` requires it rather than `tailwindcss` directly.
+- If you see build-time errors referencing `tailwindcss` or `@tailwindcss/postcss`, try removing `node_modules/tailwindcss` and run `npm install` (or `npm ci`) after closing editors/terminals — Windows file locks can cause `EPERM` during package updates.
+- If `ng serve` crashes with missing modules (e.g., `cli-truncate`), run `npm install` to restore dependencies.
+
+Useful scripts added in this repo (see `package.json`):
+
+- `npm run start` — start the dev server (default port 4300)
+- `npm run start:dev` — start the dev server with the development configuration and source maps
+
+Note: the `clean` npm script uses `rimraf` which is not currently installed. Run `npm install -D rimraf` before using `npm run clean`.

@@ -1,5 +1,20 @@
-<div class="app-shell">
-  <button id="theme-toggle" aria-label="Toggle theme" (click)="toggleTheme()">Toggle Theme</button>
-  <router-outlet></router-outlet>
+<div class="app-root">
+  <app-sidebar class="left"></app-sidebar>
+
+  <main class="content">
+    <div class="content-header" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+      <app-search-bar></app-search-bar>
+      <button id="theme-toggle" aria-label="Toggle theme" (click)="toggleTheme()">🌓</button>
+    </div>
+    <app-playlist-grid></app-playlist-grid>
+    <router-outlet></router-outlet>
+  </main>
+
+  <app-suggestions class="right"></app-suggestions>
+
+  <footer class="footer-player">
+    <app-player></app-player>
+  </footer>
+
   <div id="toast-container"></div>
 </div>

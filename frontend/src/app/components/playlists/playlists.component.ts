@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PlayerService, Track } from '../../core/services/player.service';
-import { ToastService } from '../../core/services/toast.service';
+import { PlayerService, Track, ToastService } from '../../core';
 
 @Component({
   selector: 'app-playlists',

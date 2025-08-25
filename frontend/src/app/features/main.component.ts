@@ -8,7 +8,7 @@ import { FavoritesComponent } from '../components/favorites/favorites.component'
 @Component({
   selector: 'app-main',
   standalone: true,
-  imports: [CommonModule, PlayerComponent, NowPlayingComponent, PlaylistsComponent, FavoritesComponent],
+  imports: [CommonModule, NowPlayingComponent, PlaylistsComponent, FavoritesComponent],
   template: `
     <div class="parent">
       <div class="div1 glowing-border">
@@ -100,12 +100,7 @@ import { FavoritesComponent } from '../components/favorites/favorites.component'
         </div>
       </div>
 
-      <!-- MINI PLAYER / CONTEXT -->
-      <div class="div7 glowing-border">
-        <div class="glowing-border-content mini-player">
-          <app-player></app-player>
-        </div>
-      </div>
+  <!-- MINI PLAYER removed to avoid duplicate player; bottom dock player is used -->
     </div>
   `,
 })

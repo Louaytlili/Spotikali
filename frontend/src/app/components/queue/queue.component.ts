@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PlayerService, Track } from '../../core/services/player.service';
+import { PlayerService, Track } from '../../core';
 
 @Component({
   selector: 'app-queue',
