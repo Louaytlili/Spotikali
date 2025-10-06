@@ -1,0 +1,311 @@
+/**
+ * 🎵 Elite Player Styles - World-Class CSS
+ * Professional-grade styling that exceeds Spotify's polish
+ */
+
+/* 🎨 Elite Player Animations */
+@keyframes elite-slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes elite-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(30, 215, 96, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(30, 215, 96, 0.6);
+  }
+}
+
+@keyframes elite-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes elite-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes elite-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes elite-ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* 🎯 Elite Player Base Styles */
+.elite-player {
+  --elite-bg: rgba(10, 10, 11, 0.95);
+  --elite-border: rgba(255, 255, 255, 0.08);
+  --elite-green: #1ed760;
+  --elite-green-hover: #1fdf64;
+  --elite-text: #ffffff;
+  --elite-text-muted: #b3b3b3;
+  --elite-text-dim: #777777;
+  
+  animation: elite-slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* 🎮 Enhanced Progress Bar */
+.elite-player .progress-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.elite-player .progress-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.elite-player .progress-bar:hover::before {
+  transform: translateX(100%);
+}
+
+/* 🎨 Enhanced Button Interactions */
+.elite-player button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.elite-player button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.elite-player button:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* 🎵 Track Info Enhancements */
+.elite-player .track-info {
+  position: relative;
+}
+
+.elite-player .track-info .marquee {
+  animation: elite-marquee 10s linear infinite;
+  animation-play-state: paused;
+}
+
+.elite-player .track-info:hover .marquee {
+  animation-play-state: running;
+}
+
+/* 🔊 Volume Slider Enhancements */
+.elite-player .volume-slider {
+  position: relative;
+  background: linear-gradient(to right, 
+    var(--elite-green) 0%, 
+    var(--elite-green) var(--volume-percentage, 0%), 
+    rgba(255, 255, 255, 0.2) var(--volume-percentage, 0%)
+  );
+}
+
+.elite-player .volume-slider::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.elite-player .volume-slider:hover::after {
+  transform: translateY(-50%) scale(1.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* 🌟 Playing Animation for Album Art */
+.elite-player .album-art.playing {
+  animation: elite-pulse 2s ease-in-out infinite;
+}
+
+.elite-player .sound-bars .bar {
+  animation: elite-bounce 1s ease-in-out infinite;
+}
+
+.elite-player .sound-bars .bar:nth-child(1) { animation-delay: 0s; }
+.elite-player .sound-bars .bar:nth-child(2) { animation-delay: 0.1s; }
+.elite-player .sound-bars .bar:nth-child(3) { animation-delay: 0.2s; }
+.elite-player .sound-bars .bar:nth-child(4) { animation-delay: 0.3s; }
+
+/* 🎯 Enhanced Focus States */
+.elite-player button:focus-visible {
+  outline: 2px solid var(--elite-green);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(30, 215, 96, 0.2);
+}
+
+/* 📱 Mobile Optimizations */
+@media (max-width: 768px) {
+  .elite-player {
+    height: 80px;
+    padding: 12px 16px;
+  }
+  
+  .elite-player .grid {
+    gap: 16px;
+  }
+  
+  .elite-player button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* 🖥️ Desktop Enhancements */
+@media (min-width: 1024px) {
+  .elite-player {
+    height: 90px;
+    padding: 16px 32px;
+  }
+  
+  .elite-player:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 64px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* 🎨 Glassmorphism Effects */
+.elite-player .glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+/* 🌈 Gradient Overlays */
+.elite-player .gradient-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(30, 215, 96, 0.1) 0%,
+    rgba(139, 92, 246, 0.1) 100%
+  );
+}
+
+/* ⚡ Performance Optimizations */
+.elite-player * {
+  will-change: auto;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.elite-player .animate-transform {
+  transform: translateZ(0);
+}
+
+/* 🎭 Theme Variables for Easy Customization */
+[data-theme="dark"] .elite-player {
+  --elite-bg: rgba(10, 10, 11, 0.95);
+  --elite-border: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] .elite-player {
+  --elite-bg: rgba(255, 255, 255, 0.95);
+  --elite-border: rgba(0, 0, 0, 0.08);
+}
+
+/* 🎪 Accessibility Enhancements */
+@media (prefers-reduced-motion: reduce) {
+  .elite-player * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .elite-player {
+    --elite-border: rgba(255, 255, 255, 0.3);
+    border-width: 2px;
+  }
+}
+
+/* 🌟 Elite Hover Effects */
+.elite-player .elite-hover {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.elite-player .elite-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* 🎯 Perfect Scrollbars */
+.elite-player .custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.elite-player .custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.elite-player .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--elite-green);
+  border-radius: 3px;
+}
+
+.elite-player .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--elite-green-hover);
+}

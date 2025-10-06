@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PlayerService, Track, ToastService } from '../../core';
+import { PlayerService, ToastService } from '../../core';
+import type { Track } from '../../core/models/track';
 
 @Component({
   selector: 'app-playlists',
@@ -36,7 +37,7 @@ export class PlaylistsComponent {
 
   playPlaylist(p: { title: string; subtitle: string }) {
     // map a few sample tracks for the picked playlist and start playback
-    const make = (t: string, a: string) => ({ title: t, artist: a, art: '/profile.png', src: '' } as Track);
+  const make = (t: string, a: string, idSuffix = Math.random().toString(36).slice(2,8)) => ({ id: idSuffix, title: t, artist: a, coverUrl: '/assets/profile.png', src: '' } as Track);
     let tracks: Track[] = [];
     if (p.title === 'Daily Mix') {
       tracks = [make('Daily Song 1', 'Various'), make('Daily Song 2', 'Various'), make('Daily Song 3', 'Various')];
@@ -48,9 +49,7 @@ export class PlaylistsComponent {
       tracks = [make(p.title + ' - Track 1', p.subtitle || 'Artist')];
     }
 
-    this.service.setTrackList(tracks);
-    // ensure playback starts (service.play toggles play state)
-    try { this.service.play(); } catch { /* ignore */ }
+  this.service.playFromList(tracks, 0);
     this.toast.show(`Playing ${p.title}`, 'info', 3000);
   }
 }

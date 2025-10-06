@@ -20,7 +20,7 @@ import { FavoritesComponent } from '../components/favorites/favorites.component'
             </div>
             <div class="action-buttons">
               <button class="icon-btn">
-                <img src="/settings.png" alt="Settings" class="nav-img" />
+                <img src="/assets/settings.png" alt="Settings" class="nav-img" />
               </button>
             </div>
           </div>
@@ -43,7 +43,7 @@ import { FavoritesComponent } from '../components/favorites/favorites.component'
               (keydown.enter)="setActiveSection('library')"
               (keydown.space)="setActiveSection('library')"
             >
-              <img src="/library.png" alt="Library" class="nav-section-icon" />
+              <img src="/assets/library.png" alt="Library" class="nav-section-icon" />
               <span
                 class="nav-section-text"
                 [class.visible]="activeSection === 'library'"
@@ -58,7 +58,7 @@ import { FavoritesComponent } from '../components/favorites/favorites.component'
               (keydown.enter)="setActiveSection('search')"
               (keydown.space)="setActiveSection('search')"
             >
-              <img src="/search.png" alt="Search" class="nav-section-icon" />
+              <img src="/assets/search.png" alt="Search" class="nav-section-icon" />
               <span
                 class="nav-section-text"
                 [class.visible]="activeSection === 'search'"
@@ -112,10 +112,10 @@ export class MainComponent implements OnInit {
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
       const images = [
-        '/settings.png',
-        '/profile.png',
-        '/library.png',
-        '/search.png',
+  '/assets/settings.png',
+  '/assets/profile.png',
+  '/assets/library.png',
+  '/assets/search.png',
       ];
       images.forEach((src) => {
         const img = new Image();

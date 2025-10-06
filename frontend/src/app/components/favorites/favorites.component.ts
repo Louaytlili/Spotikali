@@ -13,7 +13,7 @@ import { FavoritesService } from '../../core';
       <ul>
         <li *ngFor="let t of items">
           <div class="fav-item">
-            <img [src]="t.art" alt="art" />
+            <img [src]="imgSrc(t)" alt="art" />
             <div class="meta">{{ t.title }}<div class="artist">{{ t.artist }}</div></div>
             <button (click)="remove(t)">Remove</button>
           </div>
@@ -43,4 +43,6 @@ export class FavoritesComponent {
   }
 
   remove(t: any) { this.svc.remove(t); this.items = this.svc.getAll(); }
+
+  imgSrc(t: any) { return t?.coverUrl ?? (t as any)?.art ?? '/assets/profile.png'; }
 }

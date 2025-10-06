@@ -2,21 +2,41 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Frontend</title>
+  <title>Spotikali — Music</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Inline theme preflight: set data-theme before Angular boots to avoid flash -->
+    <script>
+      (function(){
+        try {
+          var k = 'spotikali_theme';
+          var t = localStorage.getItem(k) || 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link rel="manifest" href="manifest.webmanifest" />
+  <!-- Preconnect and preload fonts for performance -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" as="style">
+    <meta name="theme-color" content="#121212" />
     <link rel="manifest" href="manifest.webmanifest" />
   </head>
   <body>
+    <!-- Fullscreen video background (muted, autoplay, loop). Replace source with optimized WebM for best performance. -->
+    <div id="bg-video-wrap" aria-hidden="true">
+      <video id="bg-video" autoplay muted loop playsinline preload="auto" poster="/assets/bg.jpg">
+        <!-- Prefer WebM for performance; include mp4 fallback -->
+        <source src="/assets/neon-bg.webm" type="video/webm">
+        <source src="/assets/neon-bg.mp4" type="video/mp4">
+      </video>
+      <div id="bg-overlay" aria-hidden="true"></div>
+    </div>
+
     <app-root></app-root>
-    <noscript
-      >Please enable JavaScript to continue using this application.</noscript
-    >
+    <noscript>Please enable JavaScript to continue using this application.</noscript>
   </body>
 </html>

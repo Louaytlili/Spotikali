@@ -9,7 +9,7 @@ import { PlayerService } from '../../core';
   template: `
     <div class="now-playing-root">
       <div class="now-left">
-        <img [src]="service.currentArt()" class="now-art" alt="art" />
+  <img [src]="service.currentCover()" class="now-art" alt="art" />
         <div class="now-meta">
           <div class="now-title">{{ service.currentTitle() }}</div>
           <div class="now-artist">{{ service.currentArtist() }}</div>

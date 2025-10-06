@@ -2,17 +2,21 @@
   "name": "frontend",
   "version": "0.0.0",
   "scripts": {
-  "ng": "ng",
-  "start": "ng serve --port 4300",
-  "start:dev": "ng serve --configuration development --port 4300",
-  "build": "ng build",
-  "start:prod": "ng serve --configuration production --port 4300",
-  "watch": "ng build --watch --configuration development",
-  "test": "ng test",
-  "ci": "npm ci --prefer-offline --no-audit --no-fund && npm run build && npm run test",
-  "serve:ssr:frontend": "node dist/frontend/server/server.mjs",
-  "lint": "ng lint",
-  "clean": "rimraf dist node_modules"
+    "ng": "ng",
+    "start": "ng serve --host 0.0.0.0 --port 4300",
+    "start:dev": "ng serve --host 0.0.0.0 --configuration development --port 4300",
+    "build": "ng build",
+    "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
+    "start:prod": "ng serve --configuration production --port 4300",
+    "serve:dist": "npx serve -s dist/frontend -l 4200",
+    "serve:browser": "npx serve -s dist/frontend/browser -l 4201",
+    "screenshot": "node tools/screenshot.js",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "ci": "npm ci --prefer-offline --no-audit --no-fund && npm run build && npm run test",
+    "serve:ssr:frontend": "node dist/frontend/server/server.mjs",
+    "lint": "ng lint",
+    "clean": "rimraf dist node_modules"
   },
   "prettier": {
     "overrides": [
@@ -29,6 +33,7 @@
     "@angular/common": "^20.2.0",
     "@angular/compiler": "^20.2.0",
     "@angular/core": "^20.2.0",
+    "@angular/elements": "^20.2.0",
     "@angular/forms": "^20.2.0",
     "@angular/platform-browser": "^20.2.0",
     "@angular/platform-server": "^20.2.0",
@@ -43,6 +48,7 @@
     "@angular/build": "^20.2.0",
     "@angular/cli": "^20.2.0",
     "@angular/compiler-cli": "^20.2.0",
+    "@angular/platform-browser-dynamic": "^20.2.1",
     "@eslint/js": "^9.34.0",
     "@types/express": "^5.0.1",
     "@types/jasmine": "~5.1.0",
@@ -52,7 +58,7 @@
     "eslint": "^9.33.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
-    "eslint-plugin-react": "^7.37.5",
+
     "globals": "^16.3.0",
     "jasmine-core": "~5.8.0",
     "karma": "~6.4.0",
@@ -60,10 +66,12 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-  "postcss": "^8.5.6",
+    "playwright": "^1.55.0",
+    "postcss": "^8.5.6",
     "prettier": "^3.6.2",
+    "rimraf": "^5.0.0",
     "typescript": "~5.8.2",
-  "typescript-eslint": "8.40.0",
-  "rimraf": "^5.0.0"
+    "typescript-eslint": "8.40.0",
+    "zone.js": "^0.15.1"
   }
 }

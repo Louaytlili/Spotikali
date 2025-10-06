@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Track } from './player.service';
+import type { Track } from '../models/track';
 
 @Injectable({ providedIn: 'root' })
 export class FavoritesService {
@@ -29,5 +29,19 @@ export class FavoritesService {
 
   clear() {
     try { localStorage.removeItem(this.key); } catch {}
+  }
+
+  // Additional methods for enhanced player compatibility
+  toggleFavorite(track: Track) {
+    if (this.isFavorite(track)) {
+      this.remove(track);
+    } else {
+      this.add(track);
+    }
+  }
+
+  isFavorite(track: Track): boolean {
+    const list = this.getAll();
+    return list.some(t => t.title === track.title && t.artist === track.artist);
   }
 }

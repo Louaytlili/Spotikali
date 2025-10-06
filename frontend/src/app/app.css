@@ -1,0 +1,507 @@
+/* Core Imports */
+@import url('./core/styles/player-animations.css');
+
+/* Enhanced Grid Layout */
+.elite-app {
+  display: grid;
+  grid-template-areas: 
+    "sidebar main";
+  grid-template-columns: 280px 1fr;
+  grid-template-rows: 1fr;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.sidebar-area {
+  grid-area: sidebar;
+  height: 100%;
+  z-index: 100;
+}
+
+.main-content {
+  grid-area: main;
+  width: 100%;
+  height: 100%;
+  padding: 0 2rem 110px 2rem; /* No top padding, sides and bottom only */
+  margin: 0;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(24, 24, 24, 0.8) 0%, rgba(0, 0, 0, 0.9) 100%);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 0;
+}
+
+/* PERMANENT BLACK SPACE ELIMINATION */
+.demo-content {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.demo-content > section:first-child,
+.demo-content > *:first-child,
+.main-content > *:first-child,
+.playlists-section:first-child,
+.section-header:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Force remove any inherited spacing */
+.main-content > app-spotikali-demo {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.main-content > app-spotikali-demo > *:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.player-area {
+  /* Player is now positioned fixed, so this area is not used */
+  display: none;
+}
+
+/* Custom Scrollbar */
+.main-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.main-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background: rgba(29, 185, 84, 0.3);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.main-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(29, 185, 84, 0.5);
+}
+
+/* Light Theme Overrides */
+.light .main-content {
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%);
+}
+
+.light .main-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .elite-app {
+    grid-template-areas: "main";
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+  
+  .sidebar-area {
+    display: none;
+  }
+  
+  .main-content {
+    padding: 0 1rem 110px 1rem; /* No top padding on mobile either */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .elite-app {
+    grid-template-columns: 80px 1fr;
+  }
+  
+  .main-content {
+    padding-bottom: 110px; /* Space for fixed player */
+  }
+}
+
+/* Legacy Support for existing styles */
+.nav-item.active {
+  color: #1db954 !important;
+  background: rgba(29, 185, 84, 0.1) !important;
+}
+
+/* Enhanced card hover effects */
+.playlist-card {
+  transition: all 0.3s ease-in-out;
+}
+
+.playlist-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(29, 185, 84, 0.2);
+}
+
+/* Improved text selection */
+::selection {
+  background: rgba(29, 185, 84, 0.3);
+  color: #ffffff;
+}
+
+/* Smooth scrolling */
+.main-content {
+  scroll-behavior: smooth;
+}
+
+/* Content Styling */
+.content-header {
+  margin-bottom: 48px;
+  animation: fadeInDown 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+  width: 100%;
+}
+
+.demo-content {
+  width: 100%;
+  flex: 1;
+}
+
+.content-header h1 {
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.content-header p {
+  color: #b3b3b3;
+  font-size: 18px;
+  margin: 0;
+}
+
+/* Section Headers */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  margin-top: 0; /* Removed top margin to prevent black space */
+}
+
+.section-header:first-child {
+  margin-top: 0;
+}
+
+.section-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+}
+
+.show-all-btn {
+  background: none;
+  border: none;
+  color: #b3b3b3;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.show-all-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Playlist Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+  width: 100%;
+}
+
+.playlist-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.playlist-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.cover-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.cover-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.playlist-card:hover .cover-container img {
+  transform: scale(1.05);
+}
+
+.play-overlay {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.playlist-card:hover .play-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.play-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #1db954;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #000000;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(29, 185, 84, 0.3);
+}
+
+.play-btn:hover {
+  background: #1ed760;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(29, 185, 84, 0.5);
+}
+
+.playlist-info {
+  padding: 0;
+}
+
+.playlist-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.playlist-description {
+  font-size: 14px;
+  color: #b3b3b3;
+  margin: 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Enhanced animations for page load */
+@keyframes fadeInDown {
+  from { 
+    opacity: 0; 
+    transform: translateY(-30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slideInLeft {
+  from { 
+    opacity: 0; 
+    transform: translateX(-20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.9); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) skewX(-12deg); }
+  100% { transform: translateX(200%) skewX(-12deg); }
+}
+
+@keyframes waveform-pulse {
+  0%, 100% { 
+    height: 4px; 
+    opacity: 0.4; 
+  }
+  50% { 
+    height: 12px; 
+    opacity: 1; 
+  }
+}
+
+/* Utility Classes */
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+.animate-waveform {
+  animation: waveform-pulse var(--duration, 800ms) ease-in-out infinite;
+}
+
+/* Stagger animation for cards */
+.playlist-card:nth-child(1) { animation: scaleIn 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0.1s both; }
+.playlist-card:nth-child(2) { animation: scaleIn 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0.15s both; }
+.playlist-card:nth-child(3) { animation: scaleIn 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0.2s both; }
+.playlist-card:nth-child(4) { animation: scaleIn 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0.25s both; }
+.playlist-card:nth-child(5) { animation: scaleIn 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s both; }
+.playlist-card:nth-child(6) { animation: scaleIn 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0.35s both; }
+
+/* Section headers animation */
+.section-header {
+  animation: slideInLeft 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s both;
+}
+
+/* Scrollbar styling */
+.main-content::-webkit-scrollbar {
+  width: 12px;
+}
+
+.main-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background: rgba(29, 185, 84, 0.3);
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.main-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(29, 185, 84, 0.5);
+}
+
+/* Focus states for accessibility */
+.play-btn:focus-visible,
+.show-all-btn:focus-visible {
+  outline: 2px solid #1db954;
+  outline-offset: 2px;
+}
+
+/* Loading states */
+.playlist-card img {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Improved text selection */
+::selection {
+  background: rgba(29, 185, 84, 0.3);
+  color: #ffffff;
+}
+
+/* Performance optimizations */
+.playlist-card {
+  will-change: transform;
+}
+
+.play-overlay {
+  will-change: opacity, transform;
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+  .playlist-card {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .playlist-description {
+    color: #cccccc;
+  }
+}
+
+/* Smooth scrolling */
+.main-content {
+  scroll-behavior: smooth;
+}
+
+/* Better text rendering */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ensure full width/height usage */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+app-root {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Custom Theme Classes */
+.light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --border-color: #e2e8f0;
+}
+
+.dark {
+  --bg-primary: #000000;
+  --bg-secondary: #121212;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --border-color: #374151;
+}
+
+/* Enhanced Grid Layout */

@@ -1,0 +1,41 @@
+/* BLACK SPACE ELIMINATION TEST - Add this temporarily to debug */
+/* Uncomment the section below to see element boundaries and identify any remaining spacing issues */
+
+/*
+* {
+  outline: 1px solid red !important;
+  background: rgba(0, 255, 0, 0.1) !important;
+}
+
+.main-content {
+  outline: 3px solid yellow !important;
+}
+
+.demo-content {
+  outline: 3px solid blue !important;
+}
+
+app-spotikali-demo {
+  outline: 3px solid purple !important;
+}
+
+.section-header {
+  outline: 3px solid orange !important;
+}
+*/
+
+/* VERIFICATION RULES - These should ensure no black space */
+body, html, app-root {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.main-content, .demo-content, app-spotikali-demo {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.main-content > *:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}

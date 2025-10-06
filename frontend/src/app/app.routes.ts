@@ -1,14 +1,28 @@
 import { Routes } from '@angular/router';
-import { MainComponent } from './features/main.component';
-import { AuthComponent } from './features/auth/auth.component';
-import { DashboardComponent } from './features/dashboard/dashboard.component';
+import { ShellComponent } from './layout/shell/shell.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/main', pathMatch: 'full' },
-  { path: 'main', component: MainComponent },
-  { path: 'auth', component: AuthComponent },
-  { path: 'login', redirectTo: '/auth', pathMatch: 'full' },
-  { path: 'signup', redirectTo: '/auth', pathMatch: 'full' },
-  { path: 'dashboard', component: DashboardComponent },
-  { path: '**', redirectTo: '/main' }, // Wildcard route for 404s
+  {
+    path: '',
+    component: ShellComponent,
+    children: [
+      { 
+        path: '', 
+        loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent)
+      },
+      { 
+        path: 'search', 
+        loadComponent: () => import('./features/search/search.component').then(m => m.SearchComponent)
+      },
+      { 
+        path: 'library', 
+        loadComponent: () => import('./features/library/library.component').then(m => m.LibraryComponent)
+      },
+      { 
+        path: 'dashboard', 
+        loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent)
+      },
+    ],
+  },
+  { path: '**', redirectTo: '' },
 ];

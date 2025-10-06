@@ -1,0 +1,361 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+    <script type="module" src="/@vite/client"></script>
+
+    <meta charset="utf-8">
+  <title>Spotikali — Music</title>
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Inline theme preflight: set data-theme before Angular boots to avoid flash -->
+    <script>
+      (function(){
+        try {
+          var k = 'spotikali_theme';
+          var t = localStorage.getItem(k) || 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Preconnect and preload fonts for performance -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" as="style">
+    <meta name="theme-color" content="#121212">
+    <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css"><style ng-app-id="ng">
+
+.suggestions[_ngcontent-ng-c1986191127] {
+  width: 320px;
+}
+.suggest-cards[_ngcontent-ng-c1986191127] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.song-card[_ngcontent-ng-c1986191127] {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.song-art[_ngcontent-ng-c1986191127] {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.song-title[_ngcontent-ng-c1986191127] {
+  font-weight: 700;
+  color: var(--text);
+}
+.song-sub[_ngcontent-ng-c1986191127] {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+/*# sourceMappingURL=/suggestions.component.css.map */</style><style ng-app-id="ng">
+
+[_nghost-ng-c2108739428] {
+  display: block;
+  width: auto;
+}
+.player-root[_ngcontent-ng-c2108739428] {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(24, 24, 24, 0.95),
+      rgba(12, 12, 12, 0.95));
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 10px 12px;
+  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 320ms var(--anim-medium, cubic-bezier(.2,.9,.2,1)), height 320ms var(--anim-medium, cubic-bezier(.2,.9,.2,1));
+}
+.player-root.minimized[_ngcontent-ng-c2108739428] {
+  position: fixed;
+  right: 18px;
+  left: auto;
+  bottom: 18px;
+  width: 320px;
+  border-radius: 12px;
+  padding: 8px 10px;
+  transform: translateY(0);
+  z-index: 9999;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+.player-root.minimized[_ngcontent-ng-c2108739428]   .player-card[_ngcontent-ng-c2108739428] {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.player-root.minimized[_ngcontent-ng-c2108739428]   .player-left[_ngcontent-ng-c2108739428] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.player-root.minimized[_ngcontent-ng-c2108739428]   .player-art[_ngcontent-ng-c2108739428] {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+}
+.player-root.minimized[_ngcontent-ng-c2108739428]   .player-controls[_ngcontent-ng-c2108739428] {
+  display: none;
+}
+.player-card[_ngcontent-ng-c2108739428] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.player-left[_ngcontent-ng-c2108739428] {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.player-art[_ngcontent-ng-c2108739428] {
+  width: 58px;
+  height: 58px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.player-meta[_ngcontent-ng-c2108739428]   .player-title[_ngcontent-ng-c2108739428] {
+  font-weight: 700;
+}
+/*# sourceMappingURL=/player.component.css.map */</style><style ng-app-id="ng">
+
+.song-card[_ngcontent-ng-c3428999947] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  position: relative;
+  width: 220px;
+}
+.song-card[_ngcontent-ng-c3428999947]:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+.song-art[_ngcontent-ng-c3428999947] {
+  width: 160px;
+  height: 160px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+.art-wrap[_ngcontent-ng-c3428999947] {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+.play-overlay[_ngcontent-ng-c3428999947] {
+  position: absolute;
+  inset: auto;
+  right: 10px;
+  bottom: 10px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--neon-1),
+      #00FFB2);
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 10px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  cursor: pointer;
+}
+.song-card[_ngcontent-ng-c3428999947]:hover   .play-overlay[_ngcontent-ng-c3428999947], 
+.song-card[_ngcontent-ng-c3428999947]:focus   .play-overlay[_ngcontent-ng-c3428999947] {
+  opacity: 1;
+  transform: translateY(0);
+}
+.song-title[_ngcontent-ng-c3428999947] {
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 8px;
+}
+.song-sub[_ngcontent-ng-c3428999947] {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+/*# sourceMappingURL=/song-card.component.css.map */</style><style ng-app-id="ng">
+
+.header-root[_ngcontent-ng-c4104389562] {
+  transition:
+    transform .24s ease,
+    padding .24s ease,
+    background .24s ease;
+}
+/*# sourceMappingURL=/header.component.css.map */</style><style ng-app-id="ng">
+
+.header-root.shrink[_ngcontent-ng-c4104389562] {
+  transform: scale(.995);
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+/*# sourceMappingURL=/header.component.css.map */</style><style ng-app-id="ng">
+
+[_nghost-ng-c3692677680] {
+  display: block;
+}
+/*# sourceMappingURL=/home.component.css.map */</style><style ng-app-id="ng">
+
+[_nghost-ng-c3692677680]   .hero[_ngcontent-ng-c3692677680] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  color: #fff;
+}
+/*# sourceMappingURL=/home.component.css.map */</style><style ng-app-id="ng">
+
+[_nghost-ng-c3692677680]   .sticky-header[_ngcontent-ng-c3692677680] {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  padding: 12px 0;
+  transition: all .18s;
+}
+/*# sourceMappingURL=/home.component.css.map */</style><style ng-app-id="ng">
+
+[_nghost-ng-c3692677680]   .sticky-header.shrink[_ngcontent-ng-c3692677680] {
+  padding: 8px 0;
+  transform: scale(.99);
+}
+/*# sourceMappingURL=/home.component.css.map */</style><style ng-app-id="ng">
+
+[_nghost-ng-c3692677680]   .grid[_ngcontent-ng-c3692677680] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+/*# sourceMappingURL=/home.component.css.map */</style><style ng-app-id="ng">
+
+@media (max-width:1100px) {
+  [_nghost-ng-c3692677680]   .grid[_ngcontent-ng-c3692677680] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/*# sourceMappingURL=/home.component.css.map */</style><style ng-app-id="ng">
+
+@media (max-width:800px) {
+  [_nghost-ng-c3692677680]   .grid[_ngcontent-ng-c3692677680] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/*# sourceMappingURL=/home.component.css.map */</style><style ng-app-id="ng">
+
+[_nghost-ng-c3692677680]   h3[_ngcontent-ng-c3692677680] {
+  color: #fff;
+  margin: 8px 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+/*# sourceMappingURL=/home.component.css.map */</style><style ng-app-id="ng">
+
+.card[_ngcontent-ng-c1779175048] {
+  background: #181818;
+  border-radius: 8px;
+  padding: 16px;
+  transition: background .3s;
+}
+/*# sourceMappingURL=/card.component.css.map */</style><style ng-app-id="ng">
+
+.card[_ngcontent-ng-c1779175048]   img[_ngcontent-ng-c1779175048] {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: block;
+  object-fit: cover;
+  height: 180px;
+}
+/*# sourceMappingURL=/card.component.css.map */</style><style ng-app-id="ng">
+
+.cover-wrap[_ngcontent-ng-c1779175048] {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+/*# sourceMappingURL=/card.component.css.map */</style><style ng-app-id="ng">
+
+.play-overlay[_ngcontent-ng-c1779175048] {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(107, 92, 255, 0.9),
+      rgba(0, 212, 255, 0.85));
+  border: none;
+  color: #fff;
+  padding: 8px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all .18s;
+}
+/*# sourceMappingURL=/card.component.css.map */</style><style ng-app-id="ng">
+
+.card[_ngcontent-ng-c1779175048]:hover   .play-overlay[_ngcontent-ng-c1779175048] {
+  opacity: 1;
+  transform: translateY(0);
+  box-shadow: 0 6px 18px rgba(107, 92, 255, 0.18);
+}
+/*# sourceMappingURL=/card.component.css.map */</style><style ng-app-id="ng">
+
+.card[_ngcontent-ng-c1779175048]:hover {
+  background: #282828;
+  cursor: pointer;
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px rgba(107, 92, 255, 0.12), 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+/*# sourceMappingURL=/card.component.css.map */</style><style ng-app-id="ng">
+
+.card[_ngcontent-ng-c1779175048]   h4[_ngcontent-ng-c1779175048] {
+  margin: 0;
+  font-size: 14px;
+  color: #fff;
+}
+/*# sourceMappingURL=/card.component.css.map */</style><style ng-app-id="ng">
+
+.card[_ngcontent-ng-c1779175048]   p[_ngcontent-ng-c1779175048] {
+  font-size: 12px;
+  color: #b3b3b3;
+  margin: 4px 0 0;
+}
+/*# sourceMappingURL=/card.component.css.map */</style></head>
+  <body><!--nghm--><script type="text/javascript" id="ng-event-dispatch-contract">(()=>{function p(t,n,r,o,e,i,f,m){return{eventType:t,event:n,targetElement:r,eic:o,timeStamp:e,eia:i,eirp:f,eiack:m}}function u(t){let n=[],r=e=>{n.push(e)};return{c:t,q:n,et:[],etc:[],d:r,h:e=>{r(p(e.type,e,e.target,t,Date.now()))}}}function s(t,n,r){for(let o=0;o<n.length;o++){let e=n[o];(r?t.etc:t.et).push(e),t.c.addEventListener(e,t.h,r)}}function c(t,n,r,o,e=window){let i=u(t);e._ejsas||(e._ejsas={}),e._ejsas[n]=i,s(i,r),s(i,o,!0)}window.__jsaction_bootstrap=c;})();
+</script><script>window.__jsaction_bootstrap(document.body,"ng",["keydown","click","mousedown","touchstart","input"],[]);</script>
+    <!-- Fullscreen video background (muted, autoplay, loop). Replace source with optimized WebM for best performance. -->
+    <div id="bg-video-wrap" aria-hidden="true">
+      <video id="bg-video" autoplay="" muted="" loop="" playsinline="" preload="auto" poster="/assets/bg.jpg">
+        <!-- Prefer WebM for performance; include mp4 fallback -->
+        <source src="/assets/neon-bg.webm" type="video/webm">
+        <source src="/assets/neon-bg.mp4" type="video/mp4">
+      </video>
+      <div id="bg-overlay" aria-hidden="true"></div>
+    </div>
+
+    <app-root ng-version="20.2.1" ngh="5" ng-server-context="ssg"><div class="app-root"><div aria-hidden="true" class="bg-wrap"><div class="bg-gradient"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div><div class="layout no-sidebar"><main class="center-content"><div class="main"><router-outlet></router-outlet><app-shell ngh="2"><div class="grid grid-rows-[auto,1fr] min-h-screen"><app-header _nghost-ng-c4104389562="" ngh="0"><header _ngcontent-ng-c4104389562="" class="app-header fade-in-up"><div _ngcontent-ng-c4104389562="" class="max-w-[1400px] mx-auto px-6 h-16 flex items-center gap-4"><div _ngcontent-ng-c4104389562="" aria-hidden="true" class="brand-wordmark neon-text">Spotikali</div><div _ngcontent-ng-c4104389562="" class="flex-1"></div><button _ngcontent-ng-c4104389562="" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme" jsaction="click:;"></button></div></header></app-header><main class="h-[calc(100vh-120px-64px)] overflow-y-auto"><router-outlet></router-outlet><app-home _nghost-ng-c3692677680="" ngh="1"><div _ngcontent-ng-c3692677680="" class="hero"><div _ngcontent-ng-c3692677680=""><h2 _ngcontent-ng-c3692677680="">Welcome back, Neosynth</h2></div><img _ngcontent-ng-c3692677680="" src="/assets/profile.png" alt="profile" style="height: 48px; border-radius: 999px;"></div><section _ngcontent-ng-c3692677680="" class="fade-in-up"><h3 _ngcontent-ng-c3692677680="">Recently Played</h3><div _ngcontent-ng-c3692677680="" class="grid cards"><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-1" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Song 1"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Song 1 cover" src="https://picsum.photos/320/320?random=0"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Song 1" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Song 1 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Song 1</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Artist</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-2" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Song 2"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Song 2 cover" src="https://picsum.photos/320/320?random=1"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Song 2" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Song 2 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Song 2</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Artist</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-3" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Song 3"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Song 3 cover" src="https://picsum.photos/320/320?random=2"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Song 3" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Song 3 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Song 3</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Artist</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-4" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Song 4"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Song 4 cover" src="https://picsum.photos/320/320?random=3"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Song 4" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Song 4 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Song 4</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Artist</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-1" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Song 5"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Song 5 cover" src="https://picsum.photos/320/320?random=4"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Song 5" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Song 5 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Song 5</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Artist</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-2" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Song 6"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Song 6 cover" src="https://picsum.photos/320/320?random=5"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Song 6" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Song 6 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Song 6</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Artist</p></div></div></app-card><!--container--></div></section><section _ngcontent-ng-c3692677680="" class="fade-in-up"><h3 _ngcontent-ng-c3692677680="">Made for You</h3><div _ngcontent-ng-c3692677680="" class="grid cards"><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-1" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Mix 1"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Mix 1 cover" src="https://picsum.photos/320/320?random=10"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Mix 1" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Mix 1 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Mix 1</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Curated</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-2" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Mix 2"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Mix 2 cover" src="https://picsum.photos/320/320?random=11"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Mix 2" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Mix 2 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Mix 2</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Curated</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-3" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Mix 3"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Mix 3 cover" src="https://picsum.photos/320/320?random=12"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Mix 3" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Mix 3 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Mix 3</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Curated</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-4" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Mix 4"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Mix 4 cover" src="https://picsum.photos/320/320?random=13"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Mix 4" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Mix 4 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Mix 4</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Curated</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-1" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Mix 5"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Mix 5 cover" src="https://picsum.photos/320/320?random=14"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Mix 5" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Mix 5 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Mix 5</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Curated</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-2" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Mix 6"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Mix 6 cover" src="https://picsum.photos/320/320?random=15"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Mix 6" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Mix 6 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Mix 6</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Curated</p></div></div></app-card><!--container--></div></section><section _ngcontent-ng-c3692677680="" class="fade-in-up"><h3 _ngcontent-ng-c3692677680="">Popular Albums</h3><div _ngcontent-ng-c3692677680="" class="grid cards"><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-1" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Album 1"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Album 1 cover" src="https://picsum.photos/320/320?random=20"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Album 1" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Album 1 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Album 1</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Various</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-2" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Album 2"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Album 2 cover" src="https://picsum.photos/320/320?random=21"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Album 2" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Album 2 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Album 2</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Various</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-3" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Album 3"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Album 3 cover" src="https://picsum.photos/320/320?random=22"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Album 3" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Album 3 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Album 3</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Various</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-4" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Album 4"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Album 4 cover" src="https://picsum.photos/320/320?random=23"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Album 4" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Album 4 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Album 4</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Various</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-1" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Album 5"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Album 5 cover" src="https://picsum.photos/320/320?random=24"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Album 5" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Album 5 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Album 5</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Various</p></div></div></app-card><app-card _ngcontent-ng-c3692677680="" _nghost-ng-c1779175048="" class="stagger-2" ngh="0"><div _ngcontent-ng-c1779175048="" tabindex="0" role="button" class="card tilt-wrap" aria-label="Open Album 6"><div _ngcontent-ng-c1779175048="" class="cover-wrap"><img _ngcontent-ng-c1779175048="" loading="lazy" decoding="async" alt="Album 6 cover" src="https://picsum.photos/320/320?random=25"><div _ngcontent-ng-c1779175048="" aria-hidden="true" class="glass-reflect"></div><button _ngcontent-ng-c1779175048="" class="play-overlay" aria-label="Play Album 6" jsaction="click:;keydown:;"><svg _ngcontent-ng-c1779175048="" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M5 3v18l15-9L5 3z" fill="currentColor"></path></svg></button><button _ngcontent-ng-c1779175048="" class="queue-btn" aria-label="Add Album 6 to queue" jsaction="click:;"><svg _ngcontent-ng-c1779175048="" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden=""><path _ngcontent-ng-c1779175048="" d="M3 6h18v2H3zM3 11h12v2H3zM3 16h18v2H3z" fill="currentColor"></path></svg></button></div><div _ngcontent-ng-c1779175048="" class="info"><h4 _ngcontent-ng-c1779175048="" class="title">Album 6</h4><p _ngcontent-ng-c1779175048="" class="subtitle">Various</p></div></div></app-card><!--container--></div></section></app-home><!--container--></main></div></app-shell><!--container--></div></main><aside class="right-rail"><app-suggestions _nghost-ng-c1986191127="" ngh="3"><aside _ngcontent-ng-c1986191127="" class="suggestions panel"><h3 _ngcontent-ng-c1986191127="">Suggested For You</h3><div _ngcontent-ng-c1986191127="" class="suggest-cards"><app-song-card _ngcontent-ng-c1986191127="" _nghost-ng-c3428999947="" ngh="0"><div _ngcontent-ng-c3428999947="" role="button" tabindex="0" class="song-card card" aria-label="Neon Dreams" jsaction="click:;"><div _ngcontent-ng-c3428999947="" class="art-wrap tilt-wrap"><img _ngcontent-ng-c3428999947="" loading="lazy" decoding="async" class="song-art tilt lazy-img" src="/assets/library.png" alt="Neon Dreams"><button _ngcontent-ng-c3428999947="" aria-label="Play" title="Play" class="play-overlay" jsaction="click:;">▶</button></div><div _ngcontent-ng-c3428999947="" class="song-meta"><div _ngcontent-ng-c3428999947="" class="song-title">Neon Dreams</div><div _ngcontent-ng-c3428999947="" class="song-sub">CyberWave · 3:42</div></div></div></app-song-card><app-song-card _ngcontent-ng-c1986191127="" _nghost-ng-c3428999947="" ngh="0"><div _ngcontent-ng-c3428999947="" role="button" tabindex="0" class="song-card card" aria-label="Midnight Drive" jsaction="click:;"><div _ngcontent-ng-c3428999947="" class="art-wrap tilt-wrap"><img _ngcontent-ng-c3428999947="" loading="lazy" decoding="async" class="song-art tilt lazy-img" src="/assets/library.png" alt="Midnight Drive"><button _ngcontent-ng-c3428999947="" aria-label="Play" title="Play" class="play-overlay" jsaction="click:;">▶</button></div><div _ngcontent-ng-c3428999947="" class="song-meta"><div _ngcontent-ng-c3428999947="" class="song-title">Midnight Drive</div><div _ngcontent-ng-c3428999947="" class="song-sub">Cityline · 4:12</div></div></div></app-song-card><app-song-card _ngcontent-ng-c1986191127="" _nghost-ng-c3428999947="" ngh="0"><div _ngcontent-ng-c3428999947="" role="button" tabindex="0" class="song-card card" aria-label="Soft Glitch" jsaction="click:;"><div _ngcontent-ng-c3428999947="" class="art-wrap tilt-wrap"><img _ngcontent-ng-c3428999947="" loading="lazy" decoding="async" class="song-art tilt lazy-img" src="/assets/library.png" alt="Soft Glitch"><button _ngcontent-ng-c3428999947="" aria-label="Play" title="Play" class="play-overlay" jsaction="click:;">▶</button></div><div _ngcontent-ng-c3428999947="" class="song-meta"><div _ngcontent-ng-c3428999947="" class="song-title">Soft Glitch</div><div _ngcontent-ng-c3428999947="" class="song-sub">AI Beats · 2:58</div></div></div></app-song-card><app-song-card _ngcontent-ng-c1986191127="" _nghost-ng-c3428999947="" ngh="0"><div _ngcontent-ng-c3428999947="" role="button" tabindex="0" class="song-card card" aria-label="Aurora" jsaction="click:;"><div _ngcontent-ng-c3428999947="" class="art-wrap tilt-wrap"><img _ngcontent-ng-c3428999947="" loading="lazy" decoding="async" class="song-art tilt lazy-img" src="/assets/library.png" alt="Aurora"><button _ngcontent-ng-c3428999947="" aria-label="Play" title="Play" class="play-overlay" jsaction="click:;">▶</button></div><div _ngcontent-ng-c3428999947="" class="song-meta"><div _ngcontent-ng-c3428999947="" class="song-title">Aurora</div><div _ngcontent-ng-c3428999947="" class="song-sub">Nightfall · 3:20</div></div></div></app-song-card><app-song-card _ngcontent-ng-c1986191127="" _nghost-ng-c3428999947="" ngh="0"><div _ngcontent-ng-c3428999947="" role="button" tabindex="0" class="song-card card" aria-label="Glass Heart" jsaction="click:;"><div _ngcontent-ng-c3428999947="" class="art-wrap tilt-wrap"><img _ngcontent-ng-c3428999947="" loading="lazy" decoding="async" class="song-art tilt lazy-img" src="/assets/profile.png" alt="Glass Heart"><button _ngcontent-ng-c3428999947="" aria-label="Play" title="Play" class="play-overlay" jsaction="click:;">▶</button></div><div _ngcontent-ng-c3428999947="" class="song-meta"><div _ngcontent-ng-c3428999947="" class="song-title">Glass Heart</div><div _ngcontent-ng-c3428999947="" class="song-sub">SynthRose · 3:05</div></div></div></app-song-card><app-song-card _ngcontent-ng-c1986191127="" _nghost-ng-c3428999947="" ngh="0"><div _ngcontent-ng-c3428999947="" role="button" tabindex="0" class="song-card card" aria-label="Pulse" jsaction="click:;"><div _ngcontent-ng-c3428999947="" class="art-wrap tilt-wrap"><img _ngcontent-ng-c3428999947="" loading="lazy" decoding="async" class="song-art tilt lazy-img" src="/assets/library.png" alt="Pulse"><button _ngcontent-ng-c3428999947="" aria-label="Play" title="Play" class="play-overlay" jsaction="click:;">▶</button></div><div _ngcontent-ng-c3428999947="" class="song-meta"><div _ngcontent-ng-c3428999947="" class="song-title">Pulse</div><div _ngcontent-ng-c3428999947="" class="song-sub">Electra · 2:48</div></div></div></app-song-card><app-song-card _ngcontent-ng-c1986191127="" _nghost-ng-c3428999947="" ngh="0"><div _ngcontent-ng-c3428999947="" role="button" tabindex="0" class="song-card card" aria-label="Afterglow" jsaction="click:;"><div _ngcontent-ng-c3428999947="" class="art-wrap tilt-wrap"><img _ngcontent-ng-c3428999947="" loading="lazy" decoding="async" class="song-art tilt lazy-img" src="/assets/library.png" alt="Afterglow"><button _ngcontent-ng-c3428999947="" aria-label="Play" title="Play" class="play-overlay" jsaction="click:;">▶</button></div><div _ngcontent-ng-c3428999947="" class="song-meta"><div _ngcontent-ng-c3428999947="" class="song-title">Afterglow</div><div _ngcontent-ng-c3428999947="" class="song-sub">Neon Motel · 3:22</div></div></div></app-song-card><!--container--></div></aside></app-suggestions></aside></div><div class="player-wrap"><footer class="player-bar"><app-player _nghost-ng-c2108739428="" ngh="4"><div _ngcontent-ng-c2108739428="" role="region" aria-label="Audio player" class="player-root"><div _ngcontent-ng-c2108739428="" class="player-card footer-player visible"><div _ngcontent-ng-c2108739428="" class="player-left"><div _ngcontent-ng-c2108739428="" class="art-wrap"><img _ngcontent-ng-c2108739428="" alt="album art" loading="lazy" decoding="async" class="player-art" src="/assets/library.png"><div _ngcontent-ng-c2108739428="" class="art-gradient"></div></div><div _ngcontent-ng-c2108739428="" class="player-meta"><div _ngcontent-ng-c2108739428="" class="player-title">Dreams of the Neon Future</div><div _ngcontent-ng-c2108739428="" class="player-artist">CyberWave</div><div _ngcontent-ng-c2108739428="" class="meta-actions"><button _ngcontent-ng-c2108739428="" aria-label="Toggle favorite" class="icon-btn heart touch-target" jsaction="click:;"><svg _ngcontent-ng-c2108739428="" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path _ngcontent-ng-c2108739428="" fill="currentColor" d="M12.1 21.35l-1.1-.99C5.14 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41.81 4.5 2.09C12.09 4.81 13.76 4 15.5 4 18 4 20 6 20 8.5c0 3.78-3.14 6.86-8.9 11.86l-1.0.99z"></path></svg></button><div _ngcontent-ng-c2108739428="" aria-hidden="true" class="mini-eq"><span _ngcontent-ng-c2108739428=""></span><span _ngcontent-ng-c2108739428=""></span><span _ngcontent-ng-c2108739428=""></span></div></div></div></div><div _ngcontent-ng-c2108739428="" class="player-controls"><div _ngcontent-ng-c2108739428="" class="left-controls"><button _ngcontent-ng-c2108739428="" title="Shuffle" aria-label="Shuffle" class="icon-btn" jsaction="click:;"><svg _ngcontent-ng-c2108739428="" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path _ngcontent-ng-c2108739428="" fill="currentColor" d="M16 3h5v5l-2.5-2.5L16 8V3zM3 6h2.5l9 9L16 14l-9-9H3v1zM21 11v6h-6l1.5-1.5L21 17v-6z"></path></svg></button><button _ngcontent-ng-c2108739428="" aria-label="Previous" title="Previous" class="control-btn small" jsaction="click:;"><svg _ngcontent-ng-c2108739428="" width="18" height="18" viewBox="0 0 24 24"><path _ngcontent-ng-c2108739428="" d="M6 4v7l10-7v7l2-1.4V4z"></path></svg></button><button _ngcontent-ng-c2108739428="" aria-label="Play" title="Play/Pause" class="control-btn play touch-target" jsaction="click:;"><span _ngcontent-ng-c2108739428="" aria-hidden="true" class="control-icon"><svg _ngcontent-ng-c2108739428="" width="20" height="20" viewBox="0 0 24 24" class="icon"><path _ngcontent-ng-c2108739428="" d="M8 5v14l11-7z"></path></svg><svg _ngcontent-ng-c2108739428="" width="20" height="20" viewBox="0 0 24 24" class="icon hidden"><path _ngcontent-ng-c2108739428="" d="M6 19h4V5H6zm8-14v14h4V5z"></path></svg></span></button><button _ngcontent-ng-c2108739428="" aria-label="Next" title="Next" class="control-btn small touch-target" jsaction="click:;"><svg _ngcontent-ng-c2108739428="" width="18" height="18" viewBox="0 0 24 24"><path _ngcontent-ng-c2108739428="" d="M16 4v7l-10-7v7l-2-1.4V4z"></path></svg></button><button _ngcontent-ng-c2108739428="" title="Repeat" aria-label="Repeat" class="icon-btn touch-target" jsaction="click:;"><svg _ngcontent-ng-c2108739428="" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path _ngcontent-ng-c2108739428="" fill="currentColor" d="M17 1v4h4v2h-6V1h2zm-2 20v-4h-4v-2h6v6h-2zM7 7v4H3v2h6V7H7z"></path></svg></button></div><div _ngcontent-ng-c2108739428="" class="center-seek"><div _ngcontent-ng-c2108739428="" class="time-left">0:00</div><div _ngcontent-ng-c2108739428="" role="presentation" class="seek-track" jsaction="click:;"><div _ngcontent-ng-c2108739428="" class="seek-fill" style="width: 0%;"></div><div _ngcontent-ng-c2108739428="" tabindex="0" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" class="seek-thumb" style="left: 0%;" aria-valuenow="0" jsaction="mousedown:;touchstart:;keydown:;"></div></div><div _ngcontent-ng-c2108739428="" class="time-right">0:00</div></div><div _ngcontent-ng-c2108739428="" class="right-controls"><button _ngcontent-ng-c2108739428="" title="Queue" aria-label="Queue" class="icon-btn touch-target" jsaction="click:;"><svg _ngcontent-ng-c2108739428="" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path _ngcontent-ng-c2108739428="" fill="currentColor" d="M3 6h18v2H3V6zm0 5h12v2H3v-2zm0 5h18v2H3v-2z"></path></svg></button><div _ngcontent-ng-c2108739428="" aria-hidden="true" class="visualizer"><app-visualizer _ngcontent-ng-c2108739428="" ngh="0"><canvas width="300" height="40" aria-hidden="true" class="viz-canvas"></canvas></app-visualizer></div></div></div><div _ngcontent-ng-c2108739428="" class="player-right"><input _ngcontent-ng-c2108739428="" type="range" min="0" max="100" aria-label="Volume control" class="volume-range touch-target" value="80" jsaction="input:;"></div></div><!--container--><div _ngcontent-ng-c2108739428="" aria-live="polite" aria-atomic="true" class="sr-only">Now playing: Dreams of the Neon Future by CyberWave</div></div></app-player></footer></div><div id="toast-container" aria-live="polite"></div></div></app-root>
+    <noscript>Please enable JavaScript to continue using this application.</noscript>
+  <script src="main.js" type="module"></script>
+
+<script id="ng-state" type="application/json">{"__nghData__":[{},{"t":{"9":"t78","14":"t79","19":"t80"},"c":{"9":[{"i":"t78","r":1,"x":6}],"14":[{"i":"t79","r":1,"x":6}],"19":[{"i":"t80","r":1,"x":6}]}},{"c":{"3":[{"i":"c3692677680","r":1}]}},{"t":{"4":"t81"},"c":{"4":[{"i":"t81","r":1,"x":7}]}},{"t":{"58":"t82"},"c":{"58":[]}},{"c":{"9":[{"i":"c4137568719","r":1}]}}]}</script></body></html>

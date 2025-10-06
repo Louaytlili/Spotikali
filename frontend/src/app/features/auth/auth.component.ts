@@ -126,7 +126,7 @@ import { AuthService } from '../../services/auth.service';
 
           <!-- Google button for login only -->
           <button *ngIf="isLoginMode" class="google-button">
-            <img src="/google.png" alt="Google" class="google-icon" />
+            <img src="/assets/google.png" alt="Google" class="google-icon" />
             Login with Google
           </button>
 

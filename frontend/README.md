@@ -64,6 +64,14 @@ For more information on using the Angular CLI, including detailed command refere
 - If you see build-time errors referencing `tailwindcss` or `@tailwindcss/postcss`, try removing `node_modules/tailwindcss` and run `npm install` (or `npm ci`) after closing editors/terminals — Windows file locks can cause `EPERM` during package updates.
 - If `ng serve` crashes with missing modules (e.g., `cli-truncate`), run `npm install` to restore dependencies.
 
+New visual and UX scaffolds added in this branch:
+
+- Glass/neon theme tokens and utilities in `src/styles.css`.
+- Keyboard player shortcuts (space/arrow keys) in `src/app/layout/player/player.component.ts`.
+- Waveform component scaffold: `src/app/components/ui/waveform.component.ts` (needs hooking to `PlayerService`).
+- Lyrics panel scaffold: `src/app/components/ui/lyrics-panel.component.ts`.
+- Header search removed per request; header is at `src/app/components/header/header.component.ts`.
+
 Useful scripts added in this repo (see `package.json`):
 
 - `npm run start` — start the dev server (default port 4300)

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotikali Elite Player Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #191414 0%, #000000 100%);
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Demo Content */
+        .demo-content {
+            height: calc(100vh - 90px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .demo-content h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .demo-content p {
+            color: #b3b3b3;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Elite Player - Fixed Bottom Bar */
+        .elite-player {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: linear-gradient(180deg, rgba(24, 24, 24, 0.95) 0%, rgba(0, 0, 0, 0.98) 100%);
+            border-top: 1px solid rgba(29, 185, 84, 0.2);
+            backdrop-filter: blur(24px);
+            z-index: 1000;
+            box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.8);
+            animation: slideUpEntrance 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        @keyframes slideUpEntrance {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Track Info Section */
+        .track-info-elite {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 200px;
+            flex-shrink: 0;
+        }
+
+        .album-cover-container {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .album-cover {
+            width: 56px;
+            height: 56px;
+            border-radius: 6px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .album-cover:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 32px rgba(29, 185, 84, 0.3);
+        }
+
+        .cover-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(29, 185, 84, 0.2) 0%, transparent 70%);
+            border-radius: 6px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .album-cover-container:hover .cover-glow {
+            opacity: 1;
+        }
+
+        .track-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .track-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+            margin: 0 0 4px 0;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .track-title:hover {
+            color: #1db954;
+        }
+
+        .track-artist {
+            font-size: 12px;
+            color: #b3b3b3;
+            margin: 0;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .track-artist:hover {
+            color: #ffffff;
+        }
+
+        .heart-btn {
+            background: transparent;
+            border: none;
+            color: #b3b3b3;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .heart-btn:hover {
+            color: #1db954;
+            background: rgba(29, 185, 84, 0.1);
+            transform: scale(1.1);
+        }
+
+        .heart-btn.active {
+            color: #1db954;
+            animation: heartPulse 0.5s ease;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Central Controls */
+        .controls-elite {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            max-width: 480px;
+        }
+
+        .control-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .control-btn {
+            background: transparent;
+            border: none;
+            color: #b3b3b3;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        .control-btn.active {
+            color: #1db954;
+        }
+
+        .play-pause-btn {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+            border: none;
+            border-radius: 50%;
+            color: #000000;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(29, 185, 84, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .play-pause-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(29, 185, 84, 0.4);
+        }
+
+        .play-pause-btn.playing {
+            animation: playingPulse 2s infinite;
+        }
+
+        @keyframes playingPulse {
+            0%, 100% { box-shadow: 0 8px 32px rgba(29, 185, 84, 0.3); }
+            50% { box-shadow: 0 8px 32px rgba(29, 185, 84, 0.6); }
+        }
+
+        .absolute-ripple {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(0);
+            transition: transform 0.2s ease;
+        }
+
+        .play-pause-btn:active .absolute-ripple {
+            transform: scale(1.1);
+        }
+
+        .absolute-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: rgba(29, 185, 84, 0.3);
+            animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping {
+            75%, 100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .time {
+            font-size: 12px;
+            color: #b3b3b3;
+            font-family: monospace;
+            min-width: 42px;
+            text-align: center;
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            height: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .progress-bar {
+            position: relative;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+            width: 100%;
+            overflow: hidden;
+            transition: height 0.3s ease;
+        }
+
+        .progress-bar-container:hover .progress-bar {
+            height: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1db954 0%, #1ed760 100%);
+            border-radius: 3px;
+            transition: width 0.1s ease;
+            position: relative;
+            overflow: hidden;
+            width: 35%;
+        }
+
+        .progress-wave {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .progress-handle {
+            position: absolute;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            background: #1db954;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            left: 35%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 2px 8px rgba(29, 185, 84, 0.4);
+        }
+
+        .progress-bar-container:hover .progress-handle {
+            opacity: 1;
+        }
+
+        /* Features Section */
+        .features-elite {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-btn {
+            background: transparent;
+            border: none;
+            color: #b3b3b3;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .feature-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        /* Volume Control */
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volume-btn {
+            background: transparent;
+            border: none;
+            color: #b3b3b3;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .volume-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        .volume-slider {
+            width: 80px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .volume-control:hover .volume-slider {
+            opacity: 1;
+        }
+
+        .volume-slider input[type="range"] {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            outline: none;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .volume-slider input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            background: #1db954;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .volume-slider input[type="range"]::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            background: #1db954;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* Tooltips */
+        .tooltip {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(40, 40, 40, 0.9);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-btn:hover .tooltip {
+            opacity: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .elite-player {
+                padding: 8px 12px;
+            }
+            
+            .track-info-elite {
+                min-width: 150px;
+            }
+            
+            .controls-elite {
+                max-width: 300px;
+            }
+            
+            .control-buttons {
+                gap: 8px;
+            }
+            
+            .play-pause-btn {
+                width: 48px;
+                height: 48px;
+            }
+            
+            .features-elite {
+                gap: 8px;
+            }
+            
+            .volume-slider {
+                width: 60px;
+            }
+
+            .demo-content h1 {
+                font-size: 2rem;
+            }
+
+            .demo-content p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Visual enhancements */
+        .waveform {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-left: 8px;
+            opacity: 0.6;
+        }
+
+        .waveform-bar {
+            width: 2px;
+            background: #1db954;
+            border-radius: 1px;
+            animation: waveform 1.5s ease-in-out infinite;
+        }
+
+        .waveform-bar:nth-child(1) { height: 8px; animation-delay: 0ms; }
+        .waveform-bar:nth-child(2) { height: 12px; animation-delay: 150ms; }
+        .waveform-bar:nth-child(3) { height: 6px; animation-delay: 300ms; }
+        .waveform-bar:nth-child(4) { height: 16px; animation-delay: 450ms; }
+        .waveform-bar:nth-child(5) { height: 10px; animation-delay: 600ms; }
+
+        @keyframes waveform {
+            0%, 100% { transform: scaleY(0.3); opacity: 0.3; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+
+        .status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(29, 185, 84, 0.1);
+            border: 1px solid rgba(29, 185, 84, 0.3);
+            color: #1db954;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="status">✅ Player Fixed & Visible</div>
+    
+    <div class="demo-content">
+        <h1>Spotikali Elite Player</h1>
+        <p>🎵 Premium music player with glassmorphism design</p>
+        <p>✨ Fixed position at bottom ✨ Professional animations ✨ Fully responsive</p>
+        <p style="margin-top: 2rem; font-size: 1rem; color: #1db954;">
+            This demonstrates the fully functional player with all features working.
+        </p>
+    </div>
+
+    <!-- Elite Player Component -->
+    <div class="elite-player">
+        <!-- Track Info Section -->
+        <div class="track-info-elite">
+            <div class="album-cover-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' fill='%23333'/%3E%3Ctext x='28' y='28' text-anchor='middle' dominant-baseline='middle' fill='%23fff' font-size='12'%3E♪%3C/text%3E%3C/svg%3E" 
+                     alt="Track cover" class="album-cover" />
+                <div class="cover-glow"></div>
+            </div>
+            <div class="track-text">
+                <h5 class="track-title">Blinding Lights</h5>
+                <p class="track-artist">The Weeknd</p>
+            </div>
+            <button class="heart-btn" onclick="toggleHeart(this)">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Central Controls Section -->
+        <div class="controls-elite">
+            <div class="control-buttons">
+                <button class="control-btn shuffle" onclick="toggleShuffle(this)">
+                    <svg width="16" height="16" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L13.41 9.17l1.41 1.41 3.13-3.13L20 9.5V4h-5.5zM14.83 13.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/>
+                    </svg>
+                </button>
+                
+                <button class="control-btn prev" onclick="previousTrack()">
+                    <svg width="16" height="16" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                    </svg>
+                </button>
+
+                <button class="play-pause-btn" onclick="togglePlay(this)">
+                    <div class="absolute-ripple"></div>
+                    <div class="absolute-glow" style="display: none;"></div>
+                    
+                    <svg class="play-icon" width="22" height="22" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg class="pause-icon" width="22" height="22" viewBox="0 0 24 24" style="display: none;">
+                        <path fill="currentColor" d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                    </svg>
+                </button>
+
+                <button class="control-btn next" onclick="nextTrack()">
+                    <svg width="16" height="16" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                    </svg>
+                </button>
+
+                <button class="control-btn repeat" onclick="toggleRepeat(this)">
+                    <svg width="16" height="16" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <span class="time">1:23</span>
+                
+                <div class="progress-bar-container" onclick="seekTo(event)">
+                    <div class="progress-bar">
+                        <div class="progress-fill">
+                            <div class="progress-wave" id="progress-wave" style="display: none;"></div>
+                        </div>
+                        <div class="progress-handle"></div>
+                    </div>
+                </div>
+
+                <span class="time">3:47</span>
+            </div>
+
+            <!-- Waveform Visualizer -->
+            <div class="waveform" id="waveform" style="display: none;">
+                <div class="waveform-bar"></div>
+                <div class="waveform-bar"></div>
+                <div class="waveform-bar"></div>
+                <div class="waveform-bar"></div>
+                <div class="waveform-bar"></div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-elite">
+            <button class="feature-btn queue">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/>
+                </svg>
+                <div class="tooltip">Queue</div>
+            </button>
+
+            <button class="feature-btn devices">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M3 6h18V4H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4v-2H3V6zm10 6H9v1.78c-.61.55-1 1.33-1 2.22s.39 1.67 1 2.22V20h4v-1.78c.61-.55 1-1.33 1-2.22s-.39-1.67-1-2.22V12zm-2 5.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM22 8h-6c-.5 0-1 .5-1 1v10c0 .5.5 1 1 1h6c.5 0 1-.5 1-1V9c0-.5-.5-1-1-1zm-1 10h-4v-8h4v8z"/>
+                </svg>
+                <div class="tooltip">Connect Device</div>
+            </button>
+
+            <!-- Volume Control -->
+            <div class="volume-control">
+                <button class="volume-btn" onclick="toggleMute(this)">
+                    <svg class="volume-high" width="16" height="16" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77 0-4.28-2.99-7.86-7-8.77z"/>
+                    </svg>
+                    <svg class="volume-muted" width="16" height="16" viewBox="0 0 24 24" style="display: none;">
+                        <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                    </svg>
+                </button>
+                
+                <div class="volume-slider">
+                    <input type="range" min="0" max="100" value="75" onchange="setVolume(this.value)" />
+                </div>
+            </div>
+
+            <button class="feature-btn fullscreen">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                </svg>
+                <div class="tooltip">Fullscreen</div>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let isPlaying = false;
+        let isMuted = false;
+        let isShuffled = false;
+        let repeatMode = 0; // 0: off, 1: all, 2: one
+
+        function togglePlay(btn) {
+            isPlaying = !isPlaying;
+            const playIcon = btn.querySelector('.play-icon');
+            const pauseIcon = btn.querySelector('.pause-icon');
+            const glow = btn.querySelector('.absolute-glow');
+            const wave = document.getElementById('progress-wave');
+            const waveform = document.getElementById('waveform');
+
+            if (isPlaying) {
+                playIcon.style.display = 'none';
+                pauseIcon.style.display = 'block';
+                btn.classList.add('playing');
+                glow.style.display = 'block';
+                wave.style.display = 'block';
+                waveform.style.display = 'flex';
+            } else {
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+                btn.classList.remove('playing');
+                glow.style.display = 'none';
+                wave.style.display = 'none';
+                waveform.style.display = 'none';
+            }
+        }
+
+        function toggleHeart(btn) {
+            btn.classList.toggle('active');
+        }
+
+        function toggleShuffle(btn) {
+            isShuffled = !isShuffled;
+            btn.classList.toggle('active', isShuffled);
+        }
+
+        function toggleRepeat(btn) {
+            repeatMode = (repeatMode + 1) % 3;
+            btn.classList.toggle('active', repeatMode > 0);
+        }
+
+        function toggleMute(btn) {
+            isMuted = !isMuted;
+            const highIcon = btn.querySelector('.volume-high');
+            const mutedIcon = btn.querySelector('.volume-muted');
+
+            if (isMuted) {
+                highIcon.style.display = 'none';
+                mutedIcon.style.display = 'block';
+            } else {
+                highIcon.style.display = 'block';
+                mutedIcon.style.display = 'none';
+            }
+        }
+
+        function setVolume(value) {
+            console.log('Volume set to:', value);
+        }
+
+        function seekTo(event) {
+            const container = event.currentTarget;
+            const rect = container.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const percentage = (x / rect.width) * 100;
+            
+            const progressFill = container.querySelector('.progress-fill');
+            const progressHandle = container.querySelector('.progress-handle');
+            
+            progressFill.style.width = percentage + '%';
+            progressHandle.style.left = percentage + '%';
+        }
+
+        function previousTrack() {
+            console.log('Previous track');
+        }
+
+        function nextTrack() {
+            console.log('Next track');
+        }
+
+        // Auto-update time (demo)
+        let currentTime = 83; // 1:23
+        const totalTime = 227; // 3:47
+
+        function updateTime() {
+            if (isPlaying && currentTime < totalTime) {
+                currentTime++;
+                const percentage = (currentTime / totalTime) * 100;
+                
+                const progressFill = document.querySelector('.progress-fill');
+                const progressHandle = document.querySelector('.progress-handle');
+                
+                progressFill.style.width = percentage + '%';
+                progressHandle.style.left = percentage + '%';
+                
+                const timeDisplay = document.querySelector('.time');
+                const minutes = Math.floor(currentTime / 60);
+                const seconds = currentTime % 60;
+                timeDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
